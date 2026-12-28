@@ -46,6 +46,7 @@ function segmentText(input: string, mode: "words" | "letters", lang: string): st
   return mode === "letters" ? [...input] : input.split(" ");
 }
 
+const NON_BREAKING_SPACE = "\u{A0}";
 const tokens = segmentText(text, animateBy, locale);
 ---
 
@@ -59,8 +60,8 @@ const tokens = segmentText(text, animateBy, locale);
   >
     {tokens.map((token: string, idx: number) => (
       <span class="blur-token inline-block">
-        {token === " " ? "\u{A0}" : token}
-        {animateBy === "words" && idx < tokens.length - 1 ? "\u{A0}" : ""}
+        {token === " " ? NON_BREAKING_SPACE : token}
+        {animateBy === "words" && idx < tokens.length - 1 ? NON_BREAKING_SPACE : ""}
       </span>
     ))}
   </span>

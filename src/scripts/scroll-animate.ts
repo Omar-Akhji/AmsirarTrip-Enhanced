@@ -124,6 +124,7 @@ function cleanup(): void {
 
 if (
   "prerendering" in document
+  // eslint-disable-next-line baseline-js/use-baseline -- guarded above via "prerendering" in document
   && (document as Document & { prerendering?: boolean }).prerendering
 ) {
   document.addEventListener("prerenderingchange", init, { once: true });
