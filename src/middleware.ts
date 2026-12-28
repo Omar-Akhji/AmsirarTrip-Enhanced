@@ -98,7 +98,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     DISCOVERY_PATHS.has(pathname)
     || (pathname.startsWith("/sitemap-") && pathname.endsWith(".xml"));
 
-  // In production, any static asset that missed @astrojs/node's static handler does not exist;
+  // In production, any static asset that missed the host's static file handler does not exist;
   // short-circuit immediately instead of letting [...locale]/index.astro render a full SSR page.
   if (isStaticAsset && import.meta.env.PROD) {
     context.cache.set(false);

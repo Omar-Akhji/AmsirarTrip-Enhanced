@@ -122,6 +122,8 @@ function formatLogEntry(level: LogLevel, message: string, meta?: Record<string, 
 }
 
 function writeToFile(level: LogLevel, line: string): void {
+  // Vercel serverless filesystems are read-only; stdout/stderr already feeds Runtime Logs.
+  if (process.env["VERCEL"] && !process.env["LOG_DIR"]?.trim()) return;
   try {
     const logDir = getLogDir();
     ensureLogDir(logDir);

@@ -1,7 +1,8 @@
 // astro.config.mjs
 import { fileURLToPath } from "node:url";
-import { defineConfig, envField, fontProviders, memoryCache } from "astro/config";
-import node from "@astrojs/node";
+import { defineConfig, envField, fontProviders } from "astro/config";
+import vercel from "@astrojs/vercel";
+import { cacheVercel } from "@astrojs/vercel/cache";
 import vue from "@astrojs/vue";
 import compress from "@playform/compress";
 import tailwindcss from "@tailwindcss/vite";
@@ -90,7 +91,7 @@ export default defineConfig({
   // ─── 3. Output & Runtime Adapter ──────────────────────────────────────────
   output: "server",
   session: false,
-  adapter: node({ mode: "standalone", bodySizeLimit: 65_536, staticHeaders: true }),
+  adapter: vercel({ staticHeaders: true }),
 
   // ─── 4. Integrations ──────────────────────────────────────────────────────
   integrations: [
@@ -115,6 +116,7 @@ export default defineConfig({
     allowedDomains: [
       { hostname: "amsirartrip.com", protocol: "https" },
       { hostname: "www.amsirartrip.com", protocol: "https" },
+      { hostname: "**.vercel.app", protocol: "https" },
     ],
     actionBodySizeLimit: 65_536,
     csp: {
@@ -139,7 +141,7 @@ export default defineConfig({
   },
 
   // ─── 8. Cache & Route Rules (Astro 7+) ────────────────────────────────────
-  cache: { provider: memoryCache({ query: { include: [] } }) },
+  cache: { provider: cacheVercel() },
 
   routeRules: {
     "/robots.txt": { maxAge: 3600, swr: 86_400 },

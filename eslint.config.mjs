@@ -26,6 +26,7 @@ export default defineConfig(
     ignores: [
       "dist/**",
       ".astro/**",
+      ".vercel/**",
       "node_modules/**",
       ".eslintcache",
       "public/**",
